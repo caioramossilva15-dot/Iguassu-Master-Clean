@@ -1,85 +1,125 @@
-# Arquivos detalhados
-Este documento contém as respectivas informações em relação aos arquivos designados ao projeto do web catálogo para a empresa Iguassu Master Clean
+# Arquivos e estrutura do projeto
 
----
+Este documento descreve a organização do sistema **Web Catálogo da Iguassu Master Clean** e a responsabilidade dos principais arquivos e diretórios.
 
 ## Estrutura do projeto
 
-```shell
+```text
 IMC website/
-│
 ├── index.html
 ├── produtos.html
-│
 └── resources/
     ├── css/
     │   └── style.css
-    │
+    ├── data/
+    │   └── produtos.json
     ├── fonts/
     │   ├── orkney-bold.otf
     │   ├── orkney-light.otf
     │   ├── orkney-medium.otf
     │   ├── orkney-regular.otf
     │   └── SIL Open Font License.txt
-    │
     ├── img/
-    │   ├── Captura_de_tela_2025-10-27_095257-removebg-preview.svg
-    │   └── Iguaçu logo.png
-    │
+    │   ├── Iguaçu logo.png
+    │   └── produtos/
+    │       └── imagens dos produtos
     └── js/
         └── script.js
 ```
 
----
+## Páginas HTML
 
-## Arquivos HTML
+### `index.html`
 
-### index.html
-Arquivo que contém a estrutura base do sistema, sendo a página inicial do projeto. É responsável pela primeira apresentação da empresa ao usuário, reunindo informações breves e elementos visuais que destacam sua identidade e seus principais conteúdos.
+É a página inicial do sistema. Apresenta a identidade visual da Iguassu Master Clean, os elementos de navegação e uma área de destaque para produtos.
 
-A página é dividida em **header**, **main** e **footer**, cada um com uma função específica:
+A página contém:
 
-- ***Header***: Apresenta a logo, os elementos de navegação entre as páginas e recursos como contato e pesquisa.
+- **Cabeçalho (`header`):** reúne a logo, a navegação principal, a pesquisa, o acesso ao contato pelo WhatsApp e o menu utilizado em telas menores.
+- **Conteúdo principal (`main`):** apresenta o conteúdo de introdução e a área de produtos em destaque.
+- **Rodapé (`footer`):** reserva uma área para informações complementares da empresa e formas de contato.
 
-- ***Main***: Contém o conteúdo principal da página, utilizando elementos visuais e textuais para apresentar a empresa e direcionar o usuário às principais áreas do catálogo.
+A pesquisa disponível na página inicial encaminha o usuário para `produtos.html`, levando o termo informado pela URL por meio do parâmetro `busca`.
 
-- ***Footer***: Reúne informações complementares, como localização, horários, contato e outras informações úteis ao usuário.
+### `produtos.html`
 
-### produtos.html
-Arquivo responsável pela apresentação dos produtos em formato de catálogo. Possui, além do header padrão, um sistema próprio de navegação e filtragem por categorias e marcas parceiras.
+É a página que apresenta o catálogo de produtos. Sua estrutura inclui:
 
-Os produtos são apresentados em *cards*, permitindo ao usuário realizar buscas, ordenar os resultados em A-Z ou Z-A e escolher a quantidade de produtos exibidos na página.
-
----
+- **Cabeçalho:** mantém a navegação e os recursos de pesquisa e contato.
+- **Caminho de navegação (`breadcrumb`):** indica que o usuário está na página de produtos.
+- **Área de controles (`hero`):** apresenta o título do catálogo, os controles de ordenação, a quantidade de produtos por página e a indicação de pesquisas aplicadas.
+- **Área de filtros (`filtros`):** permite selecionar uma categoria ou a opção para visualizar todos os produtos.
+- **Área de resultados (`produtos`):** recebe os cards gerados dinamicamente e os controles de paginação.
+- **Rodapé:** reserva espaço para informações complementares.
 
 ## Arquivos CSS
 
-### style.css
-Arquivo responsável por toda a estilização visual do projeto. Contém as definições de cores, fontes, tamanhos, espaçamentos, posicionamento e efeitos dos elementos presentes nas páginas.
+### `resources/css/style.css`
 
-Também reúne as regras de responsividade, utilizando recursos como *Flexbox*, *Grid* e *Media Queries* para adaptar a interface a diferentes tamanhos de tela.
+Concentra as regras de apresentação visual das páginas. Define, entre outros aspectos:
 
----
+- Cores e identidade visual;
+- Tipografia e tamanhos de texto;
+- Espaçamentos, dimensões e posicionamento;
+- Aparência de menus, botões, campos e cards;
+- Estados visuais de seleção e interação;
+- Animações e transições;
+- Adaptações para diferentes larguras de tela, utilizando recursos como Flexbox, Grid e media queries.
 
 ## Arquivos JavaScript
 
-### script.js
-Arquivo responsável pelas funcionalidades e interações do sistema. É utilizado principalmente para controlar os recursos dinâmicos do catálogo, como filtros, busca, ordenação e quantidade de produtos exibidos.
+### `resources/js/script.js`
 
-Também contém funções responsáveis por outras interações da interface, fazendo com que os elementos respondam às ações realizadas pelo usuário.
+Controla os comportamentos dinâmicos da aplicação. Entre suas responsabilidades estão:
 
----
+- Buscar o arquivo JSON que contém os dados dos produtos;
+- Criar os cards do catálogo a partir dos dados recebidos;
+- Pesquisar produtos pelo nome;
+- Registrar e recuperar o histórico de pesquisas;
+- Aplicar o filtro de categoria;
+- Ordenar os produtos alfabeticamente;
+- Definir a quantidade de produtos exibidos por página;
+- Gerar os botões de paginação;
+- Controlar a abertura e o fechamento do menu e da pesquisa em telas menores;
+- Atualizar elementos visuais de navegação e acompanhar a exibição de elementos da página inicial.
+
+O script utiliza `fetch` e `async/await` para carregar os dados de forma assíncrona. Também utiliza `localStorage` para manter o histórico de pesquisas no navegador.
+
+## Dados dos produtos
+
+### `resources/data/produtos.json`
+
+Armazena os dados utilizados para montar os cards do catálogo. Cada produto é representado por um objeto JSON com os seguintes campos:
+
+| Campo | Descrição |
+|---|---|
+| `id` | Identificador do produto no conjunto de dados |
+| `nome` | Nome apresentado no card e utilizado na pesquisa e na ordenação |
+| `descricao` | Texto descritivo apresentado no card |
+| `imagem` | Caminho da imagem correspondente ao produto |
+| `valor` | Código da categoria utilizada pelo filtro |
+
+O campo `valor` utiliza os códigos `cozinha`, `higiene`, `lavanderia` e `limpeza`, que correspondem às opções de categoria presentes na página do catálogo.
+
+Os dados são carregados pelo JavaScript. Assim, a inclusão ou alteração de produtos no catálogo é feita atualizando esse arquivo e mantendo os campos esperados pelo script.
 
 ## Recursos visuais
 
-### fonts/
-Pasta responsável por armazenar as fontes utilizadas no projeto. Contém diferentes variações da fonte **Orkney**, utilizadas para manter uma identidade visual consistente entre os diferentes elementos da página.
+### `resources/fonts/`
 
-Também possui o arquivo SIL Open Font License.txt, referente à licença da fonte utilizada.
+Armazena os arquivos da família tipográfica Orkney utilizados na interface, incluindo variações de peso. O diretório também contém o arquivo `SIL Open Font License.txt`, relacionado à licença da fonte.
 
-### img/
-Pasta destinada às imagens utilizadas no projeto, principalmente elementos relacionados à identidade visual da empresa, como a logo da Iguassu Master Clean e outros recursos gráficos utilizados na interface.
+### `resources/img/`
+
+Armazena os recursos gráficos do sistema.
+
+- `Iguaçu logo.png`: imagem da identidade visual utilizada no cabeçalho.
+- `produtos/`: diretório com as imagens associadas aos produtos cadastrados em `produtos.json`.
+
+## Dependências externas
+
+A aplicação referencia a biblioteca **Font Awesome 6.5.2** por meio de uma CDN para disponibilizar ícones. O acesso a essa folha de estilos depende de conexão com a internet.
 
 ---
 
-Voltar para a [Página Inicial](../README.md)
+Voltar para a [Página inicial](../README.md).
