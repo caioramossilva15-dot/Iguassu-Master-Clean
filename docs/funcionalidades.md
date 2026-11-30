@@ -1,54 +1,102 @@
-# Funcionalidades detalhadas
+# Funcionalidades do sistema
 
-## Navegação
-A navegação principal funciona através um **navbar** presente no *header* de cada página, com botões que facilitam o acesso às outras páginas através de links e que ficam marcados conforme a página selecionada, como meio de melhorar a orientação do usuário ao navegar entre páginas.
+Este documento descreve o comportamento das funcionalidades identificadas no código-fonte do **Web Catálogo da Iguassu Master Clean**.
 
-Além disso a navegação possui:
-- **Identidade visual própria:** Esquemas e paletas de cores presentes na logo que remetem à estética da Iguassu Master Clean;
-- **Menu responsivo:** Para telas menores, a barra de navegação é substituída por uma nova barra lateral que pode ser acessada através de um *hambúrguer*, contendo os mesmos itens e links da versão para telas maiores;
-- **Pesquisa responsiva:** Para telas menores, a barra de pesquisa é substituída por um botão que ativa um novo campo de pesquisa ao centro da página ;
-- **Mecânica de contato:** Botão que redireciona a página para um link de contato particular da empresa via **Whatsapp**;
+## 1. Navegação
+
+A navegação principal é apresentada no cabeçalho das páginas e permite alternar entre **Início** e **Produtos**.
+
+- **Indicação da página atual:** o item correspondente à página aberta recebe uma classe visual de seleção.
+- **Logo:** funciona como elemento de identidade visual e, na página de produtos, direciona para a página inicial.
+- **Menu para telas menores:** o botão de menu abre uma navegação lateral com os mesmos destinos principais. O fundo recebe uma camada visual de destaque enquanto o menu está aberto.
+- **Contato:** o botão “Fale conosco” direciona para uma conversa com a empresa pelo WhatsApp.
+
+## 2. Pesquisa de produtos
+
+A pesquisa está disponível no cabeçalho e em uma interface adaptada para dispositivos menores.
+
+- **Pesquisa pelo nome:** o termo informado é comparado ao nome dos produtos. A busca não considera o texto da descrição.
+- **Ação de pesquisa:** pode ser iniciada pelo botão de pesquisa ou pela tecla `Enter`.
+- **Pesquisa na página inicial:** quando realizada em `index.html`, o usuário é encaminhado para `produtos.html`, e o termo é enviado pelo parâmetro `busca` da URL.
+- **Resultados no catálogo:** na página de produtos, o catálogo é atualizado para apresentar os itens cujo nome contém o termo pesquisado.
+- **Histórico de pesquisas:** os termos são armazenados no `localStorage` do navegador. O sistema mantém até cinco pesquisas recentes, organizadas da mais recente para a mais antiga.
+- **Reutilização de pesquisa:** os itens do histórico podem ser selecionados para repetir uma pesquisa.
+- **Limpeza da pesquisa:** o controle de remoção da busca limpa o termo aplicado e retorna o catálogo para a categoria “Todos”.
+
+A pesquisa é feita sem diferenciar letras maiúsculas e minúsculas e remove espaços excedentes no início e no fim do termo.
+
+## 3. Filtros por categoria
+
+Na página de produtos, os filtros permitem restringir os resultados a uma categoria. As opções identificadas no código são:
+
+| Categoria exibida | Valor utilizado no JSON |
+|---|---|
+| Cozinha e utensílios | `cozinha` |
+| Higiene pessoal e clínica | `higiene` |
+| Lavanderia | `lavanderia` |
+| Limpeza geral | `limpeza` |
+| Todos | `todos` |
+
+Os produtos são classificados por meio do campo `valor` presente em cada objeto de `produtos.json`.
+
+Como os filtros são opções de seleção única, somente uma categoria pode ficar ativa por vez. Ao selecionar uma categoria, o sistema limpa o termo de pesquisa dos campos, reinicia a paginação e atualiza os produtos exibidos.
+
+A opção **Todos** remove a restrição por categoria e permite visualizar os produtos de todas as categorias.
+
+## 4. Ordenação alfabética
+
+O catálogo disponibiliza duas opções de ordenação:
+
+- **A–Z:** organiza os produtos em ordem alfabética crescente;
+- **Z–A:** organiza os produtos em ordem alfabética decrescente.
+
+A ordenação considera o campo `nome` de cada produto. Ao alterar a opção, a página atual é reiniciada para que os resultados sejam apresentados desde o início da nova ordenação.
+
+## 5. Quantidade de produtos e paginação
+
+O usuário pode escolher quantos produtos deseja visualizar por página:
+
+- **25 produtos**;
+- **50 produtos**.
+
+Depois de aplicar a busca e o filtro, o sistema calcula a quantidade de páginas necessária para os resultados. Os botões de paginação são criados de acordo com esse total.
+
+Ao selecionar outra página, o catálogo apresenta apenas os produtos correspondentes àquela faixa de resultados. Quando há apenas uma página de resultados, os controles de paginação ficam ocultos.
+
+A quantidade de produtos por página é aplicada depois da pesquisa, do filtro e da ordenação.
+
+## 6. Cards de produtos
+
+Os cards são construídos dinamicamente pelo JavaScript com base nos objetos encontrados em `resources/data/produtos.json`.
+
+Cada card apresenta:
+
+- Imagem do produto;
+- Nome;
+- Descrição;
+- Botão com o texto “Adquira já”.
+
+O caminho da imagem é obtido do campo `imagem` do respectivo objeto JSON. O nome e a descrição também são obtidos dos dados cadastrados.
+
+## 7. Responsividade
+
+A interface possui regras de estilo para se adaptar a diferentes dimensões de tela.
+
+- **Desktop:** apresenta a navegação principal, os controles de pesquisa e a estrutura do catálogo em uma disposição adequada a telas maiores.
+- **Telas menores:** utiliza o menu lateral e a interface de pesquisa móvel.
+- **Catálogo:** os cards e os demais elementos visuais são reorganizados conforme o espaço disponível.
+
+As adaptações visuais são definidas principalmente em `resources/css/style.css`, por meio de media queries e recursos de layout como Flexbox e Grid.
+
+## 8. Interações visuais
+
+O sistema utiliza recursos visuais para indicar estados e responder às ações do usuário, incluindo:
+
+- **Hover:** alterações visuais em elementos interativos quando o cursor passa sobre eles;
+- **Seleção:** indicação dos itens ativos, como a página atual e as opções de ordenação;
+- **Transições e animações:** efeitos aplicados a determinados elementos da interface, incluindo a abertura e o fechamento de componentes móveis;
+- **Efeito de revelação:** o JavaScript utiliza `IntersectionObserver` para adicionar a classe `visible` a elementos `.reveal-card` da seção de produtos da página inicial quando entram na área visível da tela.
 
 ---
 
-## Filtros
-
-O sistema de filtros está presente principalmente na página de produtos, permitindo que o usuário encontre produtos de maneira mais específica através da seleção de categorias e marcas disponíveis no catálogo.
-
-Além disso, os filtros possuem:
-
-- **Categorias:** Permite separar os produtos de acordo com seus respectivos tipos;
-- **Marcas:** Permite selecionar uma ou mais marcas parceiras para restringir os produtos apresentados;
-- **Combinação de filtros:** Permite utilizar diferentes opções de filtragem para encontrar produtos que correspondam aos critérios selecionados;
-- **Limpeza dos filtros:** Permite remover os filtros aplicados para retornar à visualização completa dos produtos.
-
----
-
-## Responsividade
-
-A interface possui diferentes adaptações para que o sistema possa ser utilizado em diferentes tamanhos de tela, mantendo sua organização e usabilidade.
-
-Além disso, a responsividade possui:
-
-- **Desktop:** Apresentação completa dos elementos de navegação, pesquisa e catálogo;
-- **Tablet:** Ajuste no tamanho e posicionamento dos elementos para melhor aproveitamento da tela;
-- **Mobile:** Adaptação dos elementos para telas menores, incluindo o menu lateral e a pesquisa responsiva;
-- **Catálogo responsivo:** Os *cards* e demais elementos do catálogo se reorganizam conforme o espaço disponível na tela.
-
----
-
-## Interações visuais
-
-O sistema utiliza diferentes elementos visuais para tornar a navegação mais clara e dinâmica, proporcionando respostas visuais às ações realizadas pelo usuário.
-
-Além disso, as interações possuem:
-
-- **Hover:** Elementos como botões e links apresentam alterações visuais quando o usuário passa o cursor sobre eles;
-- **Seleção:** Itens selecionados recebem indicações visuais para facilitar a identificação de filtros e opções ativas;
-- **Transições:** Alguns elementos possuem transições para tornar mudanças de estado mais suaves;
-- **Animações:** Elementos específicos da interface possuem animações utilizadas para complementar a navegação e apresentação visual;
-- **Menus interativos:** O menu lateral e a pesquisa possuem animações e alterações visuais durante sua abertura e fechamento.
-
----
-
-Voltar para a [Página Inicial](../README.md)
+Voltar para a [Página inicial](../README.md).
