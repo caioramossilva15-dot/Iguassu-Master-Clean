@@ -1,117 +1,100 @@
-# Web Catálogo
+# Iguassu Master Clean — Web Catálogo
 
----
+## Sobre o projeto
 
-## Descrição
+O **Web Catálogo da Iguassu Master Clean** é uma aplicação web desenvolvida para apresentar os produtos comercializados pela empresa de maneira organizada e facilitar a consulta ao portfólio.
 
-O protóripo é um web catálogo desenvolvido para apresentar os produtos comercializados pela empresa **Iguassu Master Clean** de forma organizada, simples e intuitiva.
+O sistema reúne uma página inicial institucional e uma página de catálogo. Nesta última, os produtos são carregados a partir de um arquivo JSON e podem ser pesquisados, filtrados por categoria, ordenados alfabeticamente e visualizados em páginas.
 
-O projeto tem como objetivo facilitar o acesso dos clientes às informações dos produtos, melhorar a divulgação do portfólio da empresa e proporcionar uma experiência de navegação adequada para diferentes dispositivos.
+## Objetivos
 
----
+- Organizar a apresentação dos produtos da empresa;
+- Facilitar a localização de produtos no catálogo;
+- Disponibilizar uma interface adaptável a diferentes tamanhos de tela;
+- Facilitar o contato entre clientes e a empresa por meio do WhatsApp.
 
-## Problema
+## Tecnologias e recursos utilizados
 
-A empresa necessita de uma forma mais organizada de apresentar seus produtos e informações institucionais aos clientes e potenciais clientes.
+| Tecnologia ou ferramenta | Utilização |
+|---|---|
+| HTML5 | Estruturação das páginas e dos elementos da interface |
+| CSS3 | Estilização, layout, animações e adaptação responsiva |
+| JavaScript | Interações da interface, busca, filtros, ordenação, paginação e carregamento dos produtos |
+| JSON | Armazenamento estruturado das informações dos produtos |
+| Visual Studio Code | Ambiente utilizado para edição e desenvolvimento |
+| Git e GitHub | Versionamento e hospedagem do código-fonte |
+| Todoist | Organização das atividades do projeto |
+| Font Awesome 6.5.2 | Ícones utilizados na interface |
+| Fonte Orkney | Tipografia local utilizada no projeto |
 
-Diante disso, o projeto propõe o desenvolvimento de um website em formato de catálogo, reunindo os produtos em uma interface estruturada e utilizando uma identidade visual relacionada ao padrão estético da empresa.
+Ferramentas de inteligência artificial também foram utilizadas como apoio durante etapas de pesquisa, esclarecimento de dúvidas e desenvolvimento.
 
-A aplicação também busca facilitar a localização dos produtos e o contato entre clientes e atendentes.
+## Funcionalidades implementadas
 
----
+- Página inicial com apresentação da empresa e destaques de produtos;
+- Página de catálogo com carregamento dinâmico dos produtos a partir de `produtos.json`;
+- Pesquisa de produtos pelo nome;
+- Histórico local das até cinco pesquisas mais recentes;
+- Filtros por categoria: cozinha e utensílios, higiene pessoal e clínica, lavanderia e limpeza geral;
+- Opção para visualizar todos os produtos;
+- Ordenação alfabética crescente (A–Z) e decrescente (Z–A);
+- Seleção de 25 ou 50 produtos por página;
+- Paginação dos resultados;
+- Menu de navegação adaptado para telas menores;
+- Campo de pesquisa responsivo;
+- Link de contato com a empresa pelo WhatsApp.
 
-## Requisitos operacionais
+> A descrição detalhada do comportamento dessas funcionalidades está em [docs/funcionalidades.md](docs/funcionalidades.md).
 
-Para utilizar o sistema, é necessário:
+## Estrutura do projeto
 
-- Um dispositivo com acesso à internet;
-- Um navegador web atualizado;
-- Conexão com a internet para acessar a aplicação e os recursos externos utilizados pelo sistema.
+A aplicação está organizada em duas páginas HTML e na pasta `resources`, que reúne os estilos, scripts, dados, fontes e imagens.
 
----
-
-## Ferramentas utilizadas
-
-Durante o desenvolvimento do projeto foram utilizadas ferramentas para programação, organização das atividades e apoio ao desenvolvimento.
-
-### Desenvolvimento
-
-- **Visual Studio Code (VS Code):** utilizado para desenvolvimento e edição dos arquivos do projeto;
-- **HTML5:** utilizado para estruturar as páginas da aplicação;
-- **CSS3:** utilizado para estilização, organização visual e responsividade da interface;
-- **JavaScript:** utilizado para implementar comportamentos e interações dinâmicas.
-
-### Organização
-
-- **Todoist:** utilizado para organizar as tarefas e acompanhar as atividades dos integrantes da equipe.
-
-### Ferramentas de apoio
-
-- **Ferramentas de Inteligência Artificial:** utilizadas como apoio durante o desenvolvimento, principalmente para pesquisa, resolução de dúvidas, elaboração de estruturas e auxílio na implementação de determinados recursos.
-
----
-
-## Funcionalidades
-
-O sistema possui as seguintes funcionalidades principais:
-
-- Visualização e listagem de produtos;
-- Pesquisa de produtos;
-- Filtragem de produtos;
-- Navegação entre as páginas;
-- Interações dinâmicas na interface;
-- Interface responsiva;
-- Contato entre cliente e atendente por meio de link para o WhatsApp.
-
----
-
-## Estrutura
-
-O projeto é desenvolvido utilizando HTML5, CSS3 e JavaScript e possui uma organização separada entre páginas, estilos, scripts e recursos visuais.
-
-### Estrutura de arquivos
-
-```shell
+```text
 IMC website/
-│
 ├── index.html
 ├── produtos.html
-│
 └── resources/
     ├── css/
     │   └── style.css
-    │
+    ├── data/
+    │   └── produtos.json
     ├── fonts/
     │   ├── orkney-bold.otf
     │   ├── orkney-light.otf
     │   ├── orkney-medium.otf
     │   ├── orkney-regular.otf
     │   └── SIL Open Font License.txt
-    │
     ├── img/
-    │   ├── Captura_de_tela_2025-10-27_095257-removebg-preview.svg
-    │   └── Iguaçu logo.png
-    │
+    │   ├── Iguaçu logo.png
+    │   └── produtos/
+    │       └── [imagens dos produtos]
     └── js/
         └── script.js
 ```
 
----
+Para entender a responsabilidade de cada arquivo e diretório, consulte [docs/arquivos.md](docs/arquivos.md).
 
-## Autores
+## Como executar localmente
+
+1. Baixe ou clone o repositório do projeto.
+2. Abra a pasta `IMC website` no Visual Studio Code ou em outro editor.
+3. Inicie um servidor local na pasta do sistema. No Visual Studio Code, pode ser utilizado um servidor de desenvolvimento, como a extensão Live Server.
+4. Acesse `index.html` pelo endereço local disponibilizado pelo servidor.
+
+O uso de um servidor local é recomendado porque o catálogo carrega os dados de `resources/data/produtos.json` por meio da API `fetch`. Abrir o HTML diretamente pelo protocolo `file://` pode impedir essa requisição em alguns navegadores.
+
+A interface também utiliza a folha de estilos do Font Awesome hospedada em CDN; portanto, os ícones dessa biblioteca dependem de conexão com a internet.
+
+## Documentação complementar
+
+- [Arquivos detalhados](docs/arquivos.md) — descreve a estrutura do sistema e a função dos principais arquivos e diretórios.
+- [Funcionalidades detalhadas](docs/funcionalidades.md) — explica o comportamento dos recursos disponíveis na aplicação.
+
+## Autoria
 
 - Caio Cesar
 - Luiz Felippe
 - Pedro Henrique
 - Rafael Mezzomo
 - Zihara Cyceli
-
----
-
-## Documentação
-
-A documentação complementar do projeto está dividida em duas páginas:
-
-[Arquivos detalhados](docs/arquivos.md) — apresenta a estrutura do projeto e a responsabilidade de seus principais arquivos e recursos;
-
-[Funcionalidades detalhadas](docs/funcionalidades.md) — apresenta o funcionamento das principais funcionalidades da aplicação.
